@@ -1,4 +1,4 @@
-# Cross-Domain Remote-Sensing Scene Classification
+# Cross-Domain Remote Sensing Scene Classification
 
 This repository contains the core PyTorch implementations used for cross-domain remote-sensing scene classification. The code is based on Deep Subdomain Adaptation Network (DSAN) and includes ResNet- and Res2Net-based experimental variants for domain adaptation between remote-sensing datasets.
 
