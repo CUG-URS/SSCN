@@ -2,3 +2,7 @@
 # Model checkpoints
 checkpoints/
 *.pth
+
+# Model checkpoints
+checkpoints/
+*.pth
