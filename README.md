@@ -4,12 +4,12 @@ This repository contains the core PyTorch implementations used for cross-domain 
 
 ## Code Structure
 
-| Directory | Backbone / purpose | Default transfer task | Main entry point |
-| --- | --- | --- | --- |
-| `/DSAN/` | DSAN with a ResNet backbone; configurable baseline | AIDNWPU → Merced | `main.py` |
-| `/DSANws_aid_res2net/` | DSAN/LMMD with Res2Net-50 | Shanghai_new_5 → Wuhan_new_5 | `DSAN.py` |
-| `/DSANws_Res2Net_aid/` | DSAN/LMMD with Res2Net-50 | AID → RSSCN7 | `DSAN.py` |
-| `/SNRDSANws_whu/` | DSAN/LMMD with a ResNet backbone | NWPU-B → RSSCN7 | `DSAN.py` |
+| Backbone / purpose | Default transfer task | Main entry point |
+| --- | --- | --- |
+| DSAN with a ResNet backbone; configurable baseline | AIDNWPU → Merced | `main.py` |
+| DSAN/LMMD with Res2Net-50 | Shanghai_new_5 → Wuhan_new_5 | `DSAN.py` |
+| DSAN/LMMD with Res2Net-50 | AID → RSSCN7 | `DSAN.py` |
+| DSAN/LMMD with a ResNet backbone | NWPU-B → RSSCN7 | `DSAN.py` |
 
 `/DSAN/main.py` is the recommended starting point because its data root, source domain, target domain, number of classes, epochs, and GPU are supplied through command-line arguments.
 
