@@ -1,4 +1,4 @@
-# DSAN-Based Cross-Domain Remote-Sensing Scene Classification
+# Cross-Domain Remote-Sensing Scene Classification
 
 This repository contains the core PyTorch implementations used for cross-domain remote-sensing scene classification. The code is based on Deep Subdomain Adaptation Network (DSAN) and includes ResNet- and Res2Net-based experimental variants for domain adaptation between remote-sensing datasets.
 
@@ -6,12 +6,12 @@ This repository contains the core PyTorch implementations used for cross-domain 
 
 | Backbone / purpose | Default transfer task | Main entry point |
 | --- | --- | --- |
-| DSAN with a ResNet backbone; configurable baseline | AIDNWPU → Merced | `main.py` |
-| DSAN/LMMD with Res2Net-50 | Shanghai_new_5 → Wuhan_new_5 | `DSAN.py` |
-| DSAN/LMMD with Res2Net-50 | AID → RSSCN7 | `DSAN.py` |
-| DSAN/LMMD with a ResNet backbone | NWPU-B → RSSCN7 | `DSAN.py` |
+| SSCN with a ResNet backbone; configurable baseline | AIDNWPU → Merced | `main.py` |
+| SSCN/LMMD with Res2Net-50 | Shanghai_new_5 → Wuhan_new_5 | `DSAN.py` |
+| SSCN/LMMD with Res2Net-50 | AID → RSSCN7 | `DSAN.py` |
+| SSCN/LMMD with a ResNet backbone | NWPU-B → RSSCN7 | `DSAN.py` |
 
-`/DSAN/main.py` is the recommended starting point because its data root, source domain, target domain, number of classes, epochs, and GPU are supplied through command-line arguments.
+`/SSCN/main.py` is the recommended starting point because its data root, source domain, target domain, number of classes, epochs, and GPU are supplied through command-line arguments.
 
 ## Environment
 
@@ -55,7 +55,7 @@ During training, images are resized to 256 × 256, randomly cropped to 224 × 22
 Run the command from `2080code/DSAN/` so that the code-local imports resolve correctly:
 
 ```bash
-cd 2080code/DSAN
+cd /SSCN
 python main.py --root_path /path/to/data_root/ --src AIDNWPU --tar Merced --nclass 12 --gpu 0
 ```
 
@@ -79,11 +79,9 @@ Common options:
 Each variant reads its experiment settings from its local `Config.py`. First edit `root_path`, `source_name`, `target_name`, `class_num`, and the GPU setting as needed; then execute:
 
 ```bash
-cd 2080code/DSANws_aid_res2net
+cd /SSCN
 python DSAN.py
 ```
-
-Use the same pattern for `DSANws_Res2Net_aid/` or `SNRDSANws_whu/`. Several directories include `Pre_label*.py` scripts and saved checkpoints for experiment-specific inference or pseudo-label selection. These scripts contain hard-coded paths and class names, so update them before reuse.
 
 ## Checkpoints and Results
 
