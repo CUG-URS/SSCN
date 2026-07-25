@@ -2,18 +2,16 @@
 
 This repository contains the core PyTorch implementations used for cross-domain remote-sensing scene classification. The code is based on Deep Subdomain Adaptation Network (DSAN) and includes ResNet- and Res2Net-based experimental variants for domain adaptation between remote-sensing datasets.
 
-本仓库提供遥感场景跨域分类的核心代码。实现以 Deep Subdomain Adaptation Network（DSAN）为基础，包含 ResNet 与 Res2Net 骨干网络的实验版本，用于不同遥感数据域之间的无监督域适应。
-
 ## Code Structure
 
 | Directory | Backbone / purpose | Default transfer task | Main entry point |
 | --- | --- | --- | --- |
-| `2080code/DSAN/` | DSAN with a ResNet backbone; configurable baseline | AIDNWPU → Merced | `main.py` |
-| `2080code/DSANws_aid_res2net/` | DSAN/LMMD with Res2Net-50 | Shanghai_new_5 → Wuhan_new_5 | `DSAN.py` |
-| `2080code/DSANws_Res2Net_aid/` | DSAN/LMMD with Res2Net-50 | AID → RSSCN7 | `DSAN.py` |
-| `2080code/SNRDSANws_whu/` | DSAN/LMMD with a ResNet backbone | NWPU-B → RSSCN7 | `DSAN.py` |
+| `/DSAN/` | DSAN with a ResNet backbone; configurable baseline | AIDNWPU → Merced | `main.py` |
+| `/DSANws_aid_res2net/` | DSAN/LMMD with Res2Net-50 | Shanghai_new_5 → Wuhan_new_5 | `DSAN.py` |
+| `/DSANws_Res2Net_aid/` | DSAN/LMMD with Res2Net-50 | AID → RSSCN7 | `DSAN.py` |
+| `/SNRDSANws_whu/` | DSAN/LMMD with a ResNet backbone | NWPU-B → RSSCN7 | `DSAN.py` |
 
-`2080code/DSAN/main.py` is the recommended starting point because its data root, source domain, target domain, number of classes, epochs, and GPU are supplied through command-line arguments.
+`/DSAN/main.py` is the recommended starting point because its data root, source domain, target domain, number of classes, epochs, and GPU are supplied through command-line arguments.
 
 ## Environment
 
@@ -90,20 +88,6 @@ Use the same pattern for `DSANws_Res2Net_aid/` or `SNRDSANws_whu/`. Several dire
 ## Checkpoints and Results
 
 The implementation directories contain `checkpoints/` folders and some saved result files from prior experiments. They are retained as experiment artifacts; checkpoint compatibility depends on the matching backbone, number of classes, and dataset class ordering.
-
-## Citation
-
-If this code is useful to your research, please cite the DSAN paper that the implementation is based on:
-
-```bibtex
-@article{zhu2020deep,
-  title={Deep Subdomain Adaptation Network for Image Classification},
-  author={Zhu, Yongchun and Zhuang, Fuzhen and Wang, Jindong and Ke, Guolin and Chen, Jingwu and Bian, Jiang and Xiong, Hui and He, Qing},
-  journal={IEEE Transactions on Neural Networks and Learning Systems},
-  year={2020},
-  publisher={IEEE}
-}
-```
 
 ## Contact
 
